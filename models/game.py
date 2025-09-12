@@ -1,6 +1,8 @@
 from models import character
+from models.characters_types.dragonnet import Dragonnet
 from models.characters_types.dwarf import Dwarf
 from models.characters_types.human import Human
+from models.characters_types.orc import Orc
 from models.characters_types.wolf import Wolf
 
 HUMAN_START_NUMBER = 5
@@ -15,6 +17,8 @@ class Game:
         dwarfs = self.create_dwarfs(3)
         
         wolfs = self.create_wolfs(3)
+        ocrs = self.create_orcs(3)
+        dragonnet = self.create_dragonnets(3)
         
     #region Méthode
     def start_game(self):
@@ -22,8 +26,8 @@ class Game:
             self.__is_game_over = True
             pass
         
-    def create_character(self, type:str) -> Human | Dwarf | Wolf:
-        """Crée un personnage de type "human", "dwarf", "loup"
+    def create_character(self, type:str) :
+        """Crée un personnage de type "human", "dwarf", "wolf", "orc", "dragonnet"
             ex : create_character("human")
         Returns:
             Human | Dwarf | Wolf: 
@@ -32,6 +36,8 @@ class Game:
             case "human": return Human()
             case "dwarf": return Dwarf()
             case "wolf": return Wolf()
+            case "orc": return Orc()
+            case "dragonnet": return Dragonnet()
             case _: 
                 raise ValueError(f"Type de personnage invalide: {type}. Types supportés: 'human', 'dwarf', 'wolf'")
             
@@ -52,11 +58,12 @@ class Game:
 
     def create_wolfs(self, qty) -> list[Wolf]:
         return self.create_characters("wolf", qty)
-
     
-    
-            
-    
+    def create_orcs(self, qty) -> list[Orc]:
+        return self.create_characters("orc", qty)
+        
+    def create_dragonnets(self, qty) -> list[Dragonnet]:
+        return self.create_characters("dragonnet", qty)
     #endregion Méthode  
     
     
