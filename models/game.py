@@ -21,27 +21,35 @@ class Game:
         while not self.__is_game_over:
             pass
         
-    def create_character(type:str) -> Human | Dwarf | Wolf:
+    def create_character(self, type:str) -> Human | Dwarf | Wolf:
         """Crée un personnage de type "humain", "dwarf", "loup"
             ex : create_character("human")
         Returns:
             Human | Dwarf | Wolf: 
         """
         if type == "human":
-            character = Human()
+            return Human()
         elif type == "dwarf":
-            character = Dwarf()
+            return Dwarf()
         elif type == "wolf":
-            character = Wolf()
+            return Wolf()
         else:
             raise ValueError(f"Type de personnage invalide: {type}. Types supportés: 'human', 'dwarf', 'wolf'")
+        
+    def create_characters(self, character_type: str, qty: int) -> list:
+        """Crée une liste de personnages du type spécifié"""
+        characters: list = []
+        for i in range(qty):
+            characters.append(self.create_character(character_type))
+        
+        return characters 
         
     def create_humans(self, qty) -> list[Human]:
         humans: list[Human] = []
         for i in range(qty):
             new_human = Human()
-            print(new_human)
-            humans.append(new_human)
+            humans.append(self.create_character("human"))
+        print(new_human)
         return humans
     
     def create_dwarfs(self, qty) -> list[Dwarf]:
@@ -59,6 +67,8 @@ class Game:
             print(new_wolf)
             wolfs.append(new_wolf)
         return wolfs
+    
+    
             
     
     #endregion Méthode  
