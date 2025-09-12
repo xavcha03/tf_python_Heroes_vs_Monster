@@ -19,22 +19,22 @@ class Game:
     #region Méthode
     def start_game(self):
         while not self.__is_game_over:
+            self.__is_game_over = True
             pass
         
     def create_character(self, type:str) -> Human | Dwarf | Wolf:
-        """Crée un personnage de type "humain", "dwarf", "loup"
+        """Crée un personnage de type "human", "dwarf", "loup"
             ex : create_character("human")
         Returns:
             Human | Dwarf | Wolf: 
         """
-        if type == "human":
-            return Human()
-        elif type == "dwarf":
-            return Dwarf()
-        elif type == "wolf":
-            return Wolf()
-        else:
-            raise ValueError(f"Type de personnage invalide: {type}. Types supportés: 'human', 'dwarf', 'wolf'")
+        match type:
+            case "human": return Human()
+            case "dwarf": return Dwarf()
+            case "wolf": return Wolf()
+            case _: 
+                raise ValueError(f"Type de personnage invalide: {type}. Types supportés: 'human', 'dwarf', 'wolf'")
+            
         
     def create_characters(self, character_type: str, qty: int) -> list:
         """Crée une liste de personnages du type spécifié"""
@@ -45,28 +45,14 @@ class Game:
         return characters 
         
     def create_humans(self, qty) -> list[Human]:
-        humans: list[Human] = []
-        for i in range(qty):
-            new_human = Human()
-            humans.append(self.create_character("human"))
-        print(new_human)
-        return humans
+        return self.create_characters("human", qty)
     
     def create_dwarfs(self, qty) -> list[Dwarf]:
-        dwarfs:list[Dwarf] = []
-        for i in range(qty):
-            new_dwarf = Dwarf()
-            print(new_dwarf)
-            dwarfs.append(new_dwarf)
-        return dwarfs
-    
+        return self.create_characters("dwarf", qty)
+
     def create_wolfs(self, qty) -> list[Wolf]:
-        wolfs:list[Wolf] = []
-        for i in range(qty):
-            new_wolf = Wolf()
-            print(new_wolf)
-            wolfs.append(new_wolf)
-        return wolfs
+        return self.create_characters("wolf", qty)
+
     
     
             
