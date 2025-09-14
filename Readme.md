@@ -68,3 +68,123 @@ Ensuite nous avons les monstres :
 3. **Mort des personnages** : Tout personnage meurt lorsque ses points de vies sont <= à 0.
 
 4. **Aide au développement** : La classe « Random » devrait vous aider.
+
+
+
+## Bonus Perso
+- Affichage amélioré dans la console
+
+## Extensions et Améliorations
+
+### Système de carte matricielle
+
+#### Concept de base
+- **Carte 10x10** : Matrice représentant la forêt de Shorewood
+- **Déplacement** : Mouvement case par case (haut/bas/gauche/droite)
+- **Position du joueur** : Coordonnées X,Y avec historique des déplacements
+- **Zones découvertes** : Système de mémorisation des zones explorées
+
+#### Types de zones
+- **Vide (0)** : Aucun événement, zone neutre
+- **Forêt légère (1)** : Faible risque de combat, récolte de bois
+- **Forêt dense (2)** : Risque moyen de combat, plus de ressources
+- **Clairière (3)** : Zone de repos, événements positifs
+- **Grotte (4)** : Monstres puissants, trésors rares
+- **Ruines (5)** : Événements mystiques, artefacts anciens
+- **Montagne (6)** : Ressources minérales, défis d'escalade
+- **Rivière (7)** : Pêche, eau potable, événements aquatiques
+- **Village (8)** : Marchands, repos, quêtes, sauvegarde
+- **Sanctuaire (9)** : Amélioration permanente des héros
+
+### Système d'événements aléatoires
+
+#### Probabilités par zone
+- **Forêt légère** : 30% Combat, 40% Récolte, 20% Découverte, 10% Rien
+- **Forêt dense** : 50% Combat, 30% Récolte, 15% Découverte, 5% Rien
+- **Clairière** : 10% Combat, 30% Repos, 40% Découverte, 20% Social
+- **Grotte** : 70% Combat, 20% Trésor, 10% Événement mystique
+
+#### Types d'événements
+- **Combat** : Rencontres avec monstres selon la zone
+- **Découverte** : Trésors, ressources, objets rares
+- **Rencontre sociale** : Marchands, voyageurs, villageois
+- **Événement mystique** : Autels, portails, visions prophétiques
+
+### Système de ressources
+
+#### Ressources par zone
+- **Bois** : Forêt légère (1-2), Forêt dense (2-4)
+- **Pierre** : Montagne (1-3), Ruines (1-2)
+- **Eau** : Rivière (1-2), Clairière (1)
+- **Herbes médicinales** : Clairière (1-2), Forêt dense (1)
+- **Minerais** : Montagne (1-2), Grotte (1-3)
+
+#### Utilisation des ressources
+- **Crafting** : Création d'objets et d'équipements
+- **Amélioration** : Boost temporaire ou permanent des stats
+- **Téléportation** : Retour rapide vers zones connues
+- **Commerce** : Échange avec les marchands
+
+### Système de progression
+
+#### Expérience et niveaux
+- **Gain d'XP** : Après chaque combat et événement
+- **Montée de niveau** : Amélioration automatique des caractéristiques
+- **Compétences spéciales** : Nouvelles capacités par race
+- **Équipements** : Armes, armures, objets magiques
+
+#### Améliorations permanentes
+- **Sanctuaire** : Boost permanent des stats de base
+- **Entraînement** : Amélioration des capacités de combat
+- **Connaissance** : Découverte de nouvelles zones et secrets
+
+### Architecture modulaire
+
+#### Structure des classes
+- **Game** : Contrôleur principal, orchestration générale
+- **Map** : Gestion de la matrice et des zones
+- **Player** : Position, découvertes, état du joueur
+- **EventManager** : Gestion des événements aléatoires
+- **CombatManager** : Logique de combat avancée
+- **ResourceManager** : Gestion des ressources et crafting
+- **ProgressionManager** : Système d'XP et de niveaux
+
+#### Organisation des dossiers
+- **models/map/** : Classes liées à la carte et au déplacement
+- **models/events/** : Gestion des événements et rencontres
+- **models/managers/** : Gestionnaires spécialisés
+- **models/ui/** : Interfaces utilisateur spécialisées
+
+### Fonctionnalités avancées
+
+#### Système de quêtes
+- **Quêtes principales** : Objectifs liés à l'histoire
+- **Quêtes secondaires** : Missions optionnelles pour récompenses
+- **Quêtes d'exploration** : Découverte de zones cachées
+- **Quêtes de collection** : Rassemblement d'objets rares
+
+#### Événements spéciaux
+- **Météo** : Influence sur les événements et les combats
+- **Saisons** : Changement de disponibilité des ressources
+- **Événements rares** : Fêtes, invasions, phénomènes magiques
+- **Boss uniques** : Monstres légendaires dans des zones spécifiques
+
+#### Système de retour
+- **Marqueurs** : Points de téléportation personnalisés
+- **Camps** : Installation de bases temporaires
+- **Sentiers** : Création de chemins permanents
+- **Village** : Point de sauvegarde et de repos
+
+### Interface utilisateur enrichie
+
+#### Affichage de la carte
+- **Vue d'ensemble** : Matrice complète avec légende
+- **Vue locale** : Zone 3x3 autour du joueur
+- **Minimap** : Vue réduite en permanence
+- **Légende** : Explication des symboles et zones
+
+#### Menus spécialisés
+- **Carte** : Navigation et exploration
+- **Inventaire** : Gestion des ressources et objets
+- **Statistiques** : Progression et caractéristiques
+- **Journal** : Historique des événements et découvertes

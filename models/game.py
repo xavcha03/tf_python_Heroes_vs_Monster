@@ -1,9 +1,11 @@
-from models import character
+import os
 from models.characters_types.dragonnet import Dragonnet
 from models.characters_types.dwarf import Dwarf
 from models.characters_types.human import Human
 from models.characters_types.orc import Orc
 from models.characters_types.wolf import Wolf
+from models.teams import Teams
+from models.ui import Ui
 
 HUMAN_START_NUMBER = 5
 
@@ -13,18 +15,38 @@ class Game:
     
     def __init__(self):
         self.__is_game_over = False
-        humans = self.create_humans(3)
-        dwarfs = self.create_dwarfs(3)
+        self.__heroes = Teams()
+        self.__heroes.add_characters(self.create_humans(3))
+        self.__heroes.add_characters(self.create_dwarfs(3))
         
-        wolfs = self.create_wolfs(3)
-        ocrs = self.create_orcs(3)
-        dragonnet = self.create_dragonnets(3)
+        self.__monsters = Teams()
+        self.__monsters.add_characters(self.create_wolfs(3))
+        self.__monsters.add_characters(self.create_orcs(3))
+        self.__monsters.add_characters(self.create_dragonnets(3))
         
     #region Méthode
     def start_game(self):
         while not self.__is_game_over:
-            self.__is_game_over = True
+            os.system("clear")
+            # Boucle de jeu
+            choice = int(Ui.display_menu())
+            self.handle_menu_choice(choice)
             pass
+        
+    def handle_menu_choice(self, choice: int):
+        """Execute la bonne méthode game en fonction du choix de l'utilisateur dans le MENU
+
+        Args:
+            choice (int): un entier représentant le choix de l'utilisateur dans le menu
+        """
+        match choice:
+            case 1:
+                Ui.display_team(self.__heroes)
+                input("Appuyez sur une touche pour revenir au menu ...")
+                
+            case _:
+                print("Choix Invalide")
+            
         
     def create_character(self, type:str) :
         """Crée un personnage de type "human", "dwarf", "wolf", "orc", "dragonnet"
@@ -64,7 +86,4 @@ class Game:
         
     def create_dragonnets(self, qty) -> list[Dragonnet]:
         return self.create_characters("dragonnet", qty)
-    #endregion Méthode  
-    
-    
-        
+    #endregion Méthode

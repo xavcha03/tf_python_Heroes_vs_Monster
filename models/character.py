@@ -14,7 +14,7 @@ class Character:
         self.__health = self.__calcul_health()
         
     def __str__(self) -> str:
-        return f"""Classe personnage
+        return f"""{self.__class__.__name__}
     💪\t  Force : {self.__strength}
     🏃\t  Endurance : {self.__endurance}
     ❤️\t  Santé : {self.__health}
@@ -25,9 +25,25 @@ class Character:
         damage = Dice.roll(4)
         return self.__strength + damage
     
-    #endregion Getters
+    @property
     def strength(self) -> int:
         return self.__strength
+    
+    @property
+    def endurance(self) -> int:
+        return self.__endurance
+    
+    @property
+    def health(self) -> int:
+        return self.__health
+    
+    @property
+    def name(self) -> str:
+        return self.__class__.__name__
+    
+    
+    #endregion Getters
+    
     
     #region Setters
     
