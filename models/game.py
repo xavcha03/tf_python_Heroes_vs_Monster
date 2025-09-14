@@ -4,6 +4,7 @@ from models.characters_types.dwarf import Dwarf
 from models.characters_types.human import Human
 from models.characters_types.orc import Orc
 from models.characters_types.wolf import Wolf
+from models.map import Map
 from models.teams import Teams
 from models.ui import Ui
 
@@ -24,6 +25,9 @@ class Game:
         self.__monsters.add_characters(self.create_orcs(3))
         self.__monsters.add_characters(self.create_dragonnets(3))
         
+        self.__map = Map(9,9)
+        self.add_monsters()
+        
     #region Méthode
     def start_game(self):
         while not self.__is_game_over:
@@ -43,11 +47,22 @@ class Game:
             case 1:
                 Ui.display_team(self.__heroes)
                 input("Appuyez sur une touche pour revenir au menu ...")
-                
+            case 2:
+                Ui.display_map(self.__map.matrix, self.__map.player_position)
+                input("Appuyez sur une touche pour revenir au menu ...")
             case _:
                 print("Choix Invalide")
             
         
+    def add_monsters(self):
+        """Ajoute des zone de monstres sur la map
+        """
+        pos_monster = [1,1]
+        print(pos_monster)
+        
+        self.__map.add_monster(pos_monster)
+        
+            
     def create_character(self, type:str) :
         """Crée un personnage de type "human", "dwarf", "wolf", "orc", "dragonnet"
             ex : create_character("human")

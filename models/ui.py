@@ -39,7 +39,37 @@ class Ui:
         choice = input("Votre choix : ")
         return choice
             
+    @staticmethod 
+    def display_map(matrix: [[]], player_position ):
+        player_x, player_y = player_position
+        width = len(matrix)
+        height = len(matrix[0])
+        print(f"hauteur map : {height}, largeur = {width}")
+        print(f"Le joueur est en  : {player_x}, {player_y}")
+        
+        map_table = Table(title="🗺️ Shorewood")
+        
+        #colonnes
+        map_table.add_column("Y\\X", justify="center", style="cyan")
+        for x in range(width):
+            map_table.add_column(str(x), justify="center", style="cyan")
+        
+        #row
+        for y in range (height):
+            row = [str(y)]
             
+            for x in range(width):
+                match matrix[y][x]:
+                    case 0:
+                        row.append("🌲")
+                    case 1:
+                        row.append("👹")
+                
+            map_table.add_row(*row)
+            
+        print(map_table)
+        
+        
         
     
     def display_test_1(self):

@@ -8,6 +8,49 @@ Dans cette forêt, se livre un combat acharné entre les héros d'une part et le
 
 Notre rôle est de donner vie à cette forêt au travers d'un programme écrit en console reprenant tous les concepts orientés objets vu au cours.
 
+## Installation et utilisation
+
+### Prérequis
+- Python 3.7 ou supérieur
+- pip (gestionnaire de paquets Python)
+
+### Installation
+1. **Cloner le projet** :
+   ```bash
+   git clone <url-du-repo>
+   cd heroesVsMonster
+   ```
+
+2. **Installer les dépendances** :
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Lancer le jeu** :
+   ```bash
+   python main.py
+   ```
+
+### Utilisation actuelle
+Le jeu démarre avec :
+- **3 Humains** et **3 Nains** dans l'équipe des héros
+- **3 Loups**, **3 Orques** et **3 Dragonnets** dans l'équipe des monstres
+- Un menu principal avec les options disponibles
+
+### Options du menu
+- **1. Afficher mon équipe** : Voir les statistiques de vos héros
+- **2. Avancer** : *[À implémenter]* Exploration de la forêt
+- **3. Inventaire** : *[À implémenter]* Gestion des ressources
+- **4. Boutique** : *[À implémenter]* Achat et vente d'objets
+- **5. Quitter** : Sortir du jeu
+
+### Fonctionnalités disponibles
+- ✅ **Système de personnages** : Création et affichage des héros et monstres
+- ✅ **Système de combat** : Attaque et réception de dégâts
+- ✅ **Interface utilisateur** : Affichage amélioré avec Rich
+- ✅ **Gestion des équipes** : Organisation des personnages
+- 🔄 **En développement** : Système de carte, événements, progression
+
 ## Univers du jeu
 
 Décrivons, un peu ce monde, nous retrouvons deux familles de personnages, les héros : Humain ou nain et les monstres : Loup, Orque ou dragonnet.

@@ -1,0 +1,5 @@
+# Heroes vs Monsters - Requirements
+# Installation: pip install -r requirements.txt
+
+# Rich library for beautiful console output
+rich>=13.0.0

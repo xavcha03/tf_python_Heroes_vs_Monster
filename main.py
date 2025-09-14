@@ -8,7 +8,7 @@ from models.game import Game
 
 # print(char_test2)
 
-# char_test.hit(char_test2)  # Verifier dans la méthode qu'on est sur une interface character
+# char_test.h2it(char_test2)  # Verifier dans la méthode qu'on est sur une interface character
 
 # print(char_test2)
 
