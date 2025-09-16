@@ -36,8 +36,15 @@ class Ui:
         print(Panel(menu_str, title="[bold magenta]=== MENU PRINCIPAL ===", subtitle="[green]Faites votre choix", border_style="bright_blue"))
 
         #Choix de l'utilisateur
-        choice = input("Votre choix : ")
-        return choice
+        choice_not_valid = True
+        while choice_not_valid:
+            choice = input("Votre choix : ")
+            if choice in ["1", "2", "3", "4", "5"]:
+                choice_not_valid = False
+            else:
+                print("Choix invalide")
+        
+        return int(choice)
             
     @staticmethod 
     def display_map(matrix: [[]], player_position ):

@@ -25,16 +25,19 @@ class Game:
         self.__monsters.add_characters(self.create_orcs(3))
         self.__monsters.add_characters(self.create_dragonnets(3))
         
-        self.__map = Map(9,9)
-        self.add_monsters()
+        self.__map = Map(9,9) # Initialisation de la taille de la map
+
+        self.__map.add_heroes(self.__heroes)
+        self.__map.add_monsters(self.__monsters)
         
     #region Méthode
     def start_game(self):
         while not self.__is_game_over:
             os.system("clear")
             # Boucle de jeu
-            choice = int(Ui.display_menu())
+            choice = Ui.display_menu()
             self.handle_menu_choice(choice)
+            print(self.__map)
             pass
         
     def handle_menu_choice(self, choice: int):

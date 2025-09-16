@@ -3,6 +3,8 @@ from rich import print
 from rich import table
 from rich.table import Table
 
+from models.teams import Teams
+
 
 
 class Map:
@@ -13,6 +15,11 @@ class Map:
         self.__player_x = 5
         self.__player_y = 5
         self.__matrix = [[0 for _ in range(width)] for _ in range(height)]
+        self.__teams = {
+            "heroes": [],
+            "monsters": []
+            #"npcs": [] TODO
+        }
         
         
     def __str__(self) -> str:
@@ -64,8 +71,8 @@ class Map:
         """
         future_position_x = self.__player_x + nbr_case
         
-        if future_position_x > map.__width:
-            future_position_x = map.__width
+        if future_position_x > map.__width - 1:
+            future_position_x = map.__width - 1
         
         self.__player_x = future_position_x 
         
@@ -94,16 +101,22 @@ class Map:
         """
         future_position_y = self.__player_y + nbr_case
         
-        if future_position_y > self.__height:
-            future_position_y = self.__height
+        if future_position_y > self.__height - 1:
+            future_position_y = self.__height - 1
         
         self.__player_y = future_position_y
         
-    def add_monster(self, pos_monster):
-        x, y = pos_monster
-        self.__matrix[y][x] = 1
+    # def add_monster(self, pos_monster):
+    #     x, y = pos_monster
+    #     self.__matrix[y][x] = 1
         
-    
+        
+    def add_heroes(self, heroes:Teams):
+        self.__teams["heroes"] = heroes
+        
+    def add_monsters(self, monsters:Teams):
+        self.__teams["monsters"] = monsters
+
       
         
     
